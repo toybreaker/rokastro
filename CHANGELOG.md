@@ -41,7 +41,7 @@ Versions before 1.12.0 live only in git history — see `git log` and `git tag`.
 
 **Fixes**
 
-- **flaco.css**: moved the `:root` closing brace so the `--icon-*` custom properties sit *inside* the rule block instead of dangling after it. The old placement was invalid CSS that the stricter Astro 7 / lightningcss pipeline surfaced.
+- **flaco.css**: moved the `:root` closing brace so the `--icon-*` custom properties sit _inside_ the rule block instead of dangling after it. The old placement was invalid CSS that the stricter Astro 7 / lightningcss pipeline surfaced.
 
 **Build config**
 
