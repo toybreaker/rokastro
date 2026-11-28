@@ -1,7 +1,7 @@
 {
   "name": "rokastro",
   "type": "module",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "scripts": {
     "dev": "pnpm clean && astro dev",
     "clean": "rm -rf .astro node_modules/.astro node_modules/.vite",
@@ -15,23 +15,22 @@
     "deploy:prod": "npx netlify deploy --no-build --prod --dir $PWD/dist --site f6f6655a-c399-4564-bff5-158e0d698aae --message \"v$npm_package_version\""
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.9",
-    "@astrojs/mdx": "^7.0.0",
-    "@astrojs/partytown": "^2.1.7",
-    "@astrojs/rss": "^4.0.18",
-    "@astrojs/sitemap": "^3.7.3",
-    "@types/node": "^26.0.0",
-    "astro": "^7.0.2",
-    "astro-robots-txt": "^1.0.0",
-    "prettier": "^3.8.4",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/partytown": "^2.1.9",
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.6",
+    "@types/node": "^26.6.11",
+    "astro": "^7.4.13",
+    "prettier": "^3.10.1",
     "prettier-config-standard": "^7.0.0",
     "prettier-plugin-astro": "^0.14.1",
-    "sharp": "^0.35.2",
+    "sharp": "^0.35.5",
     "typescript": "^6.0.3"
   },
   "devDependencies": {
-    "@astrojs/ts-plugin": "^1.10.9",
-    "pagefind": "^1.5.2"
+    "@astrojs/ts-plugin": "^1.11.0",
+    "pagefind": "^1.6.0"
   },
   "packageManager": "pnpm@11.1.0"
 }

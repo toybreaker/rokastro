@@ -3,6 +3,20 @@
 All notable changes to this project are recorded here.
 Versions before 1.12.0 live only in git history — see `git log` and `git tag`.
 
+## 2.1.2 - 2026-11-28
+
+**Security**
+
+- Fixed all 42 open Dependabot alerts (`pnpm audit` clean). Bumped `astro` 7.0.2 → 7.4.13, `@astrojs/mdx` 7 → 8.1.6, `@astrojs/rss` → 4.0.19, `@astrojs/sitemap` → 3.7.6, `@astrojs/check` → 0.9.12, `sharp` → 0.35.5, `prettier` → 3.10.1, `pagefind` → 1.6.0, `@types/node` → 26.6.11; refreshed lockfile for transitive fixes (vite, devalue, js-yaml, smol-toml, svgo, fast-uri, fast-xml-parser, postcss, nanoid, zod).
+
+**Removed**
+
+- `astro-robots-txt` — it pinned vulnerable zod 3 with no patched release. Replaced by an identical static `public/robots.txt`.
+
+**Held back**
+
+- `typescript` stays on 6 (`@astrojs/check` peer range is ^5 || ^6); `prettier-plugin-astro` stays on 0.14 (1.x reformats 18 files).
+
 ## 2.1.1 - 2026-06-24
 
 **Fixed**
