@@ -62,7 +62,7 @@ const ogImage = '/og/og_advertising.jpg'
   <p slot='header' class='center'>Significative Advertising works</p>
   <div class='posts'>
     {
-      featuredPosts.map((post) => (
+      featuredPosts.map((post, i) => (
         <a
           class='post'
           href={`/${category}/${post.id}`}
@@ -71,6 +71,7 @@ const ogImage = '/og/og_advertising.jpg'
           <Card
             title={post.data.title}
             image={post.data.images[0]}
+            priority={i < 2}
             transitionName={`hero-${category}-${post.id}`}
           />
         </a>

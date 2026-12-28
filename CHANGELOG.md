@@ -3,6 +3,18 @@
 All notable changes to this project are recorded here.
 Versions before 1.12.0 live only in git history — see `git log` and `git tag`.
 
+## 2.3.1 - 2026-12-28
+
+**Fixes**
+
+- Favicon: pages linked to a missing `/favicon.svg`; they now use the existing PNG icons in `/favicons/`, plus an Apple touch icon.
+- Sharing images: `og:image` and `twitter:image` are now absolute URLs. Tag pages pointed to a wrong path and the tags index had no image; both now use the home image.
+- `og:url` and `twitter:url` now give each page's own address instead of always the home page.
+
+**Performance**
+
+- Category and tag pages: the first two cards load eagerly with high priority instead of lazily, as either can be the LCP image.
+
 ## 2.3.0 - 2026-12-28
 
 **Content / UX**

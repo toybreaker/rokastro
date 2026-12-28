@@ -6,9 +6,12 @@ export interface Props {
   category?: string | undefined
   image: any
   transitionName?: string | undefined
+  // Set on the first two cards of a listing: both are visible on load and either
+  // can be the LCP image, so they load eagerly with high priority.
+  priority?: boolean
 }
 
-const { title, image, category, transitionName } = Astro.props
+const { title, image, category, transitionName, priority } = Astro.props
 ---
 
 <div class='card'>
@@ -19,6 +22,7 @@ const { title, image, category, transitionName } = Astro.props
       alt={title}
       format='avif'
       quality='low'
+      priority={priority}
       transition:name={transitionName}
     />
   </div>
