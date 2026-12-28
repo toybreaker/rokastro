@@ -3,6 +3,13 @@
 All notable changes to this project are recorded here.
 Versions before 1.12.0 live only in git history — see `git log` and `git tag`.
 
+## 2.3.0 - 2026-12-28
+
+**Content / UX**
+
+- New photography post: "La vie en rose" (Bali, surf), originally published on [Fumes](https://fumes.junglestar.org/inspiring/la-vie-en-rose/).
+- Post pages: more vertical space around the text block.
+
 ## 2.2.0 - 2026-12-28
 
 **Dep bumps**
