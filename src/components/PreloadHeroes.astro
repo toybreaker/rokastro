@@ -1,5 +1,6 @@
 ---
 import { getImage } from 'astro:assets'
+import { fullSizes, slideWidths } from '@data/slideImages'
 
 export interface Props {
   // The first image of each post shown on this page (post.data.images[0]).
@@ -11,17 +12,44 @@ export interface Props {
 
 const { images } = Astro.props
 
-// Mirror Slide.astro's hero exactly (width 1920, avif, high quality) so the
-// prefetched URL is byte-for-byte the same asset the post page requests.
+// Mirror Slide.astro's hero exactly (widths, avif, high quality) so the browser
+// picks the very same file here and on the post page.
 const heroes = await Promise.all(
   images.map((src) =>
-    getImage({ src, width: 1920, format: 'avif', quality: 'high' })
+    getImage({
+      src,
+      width: 1920,
+      widths: slideWidths,
+      format: 'avif',
+      quality: 'high'
+    })
   )
 )
+const data = {
+  sizes: fullSizes,
+  srcsets: heroes.map((hero) => hero.srcSet.attribute)
+}
 ---
 
-{
-  heroes.map((hero) => (
-    <link rel='prefetch' as='image' href={hero.src} type='image/avif' />
-  ))
-}
+<script
+  is:inline
+  type='application/json'
+  id='preload-heroes'
+  set:html={JSON.stringify(data)}
+/>
+
+<script>
+  // <link rel="prefetch"> can't choose from a srcset, so warm the cache with
+  // low-priority images once the page has loaded.
+  document.addEventListener('astro:page-load', () => {
+    const json = document.getElementById('preload-heroes')?.textContent
+    if (!json) return
+    const { sizes, srcsets } = JSON.parse(json)
+    for (const srcset of srcsets) {
+      const img = new Image()
+      img.fetchPriority = 'low'
+      img.sizes = sizes
+      img.srcset = srcset
+    }
+  })
+</script>

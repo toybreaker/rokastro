@@ -3,6 +3,13 @@
 All notable changes to this project are recorded here.
 Versions before 1.12.0 live only in git history — see `git log` and `git tag`.
 
+## 2.4.0 - 2026-12-29
+
+**Performance**
+
+- Post photos are now responsive: each is built at 800, 1280 and 1920px (AVIF) and the browser picks the size that suits the screen and its pixel density. Before, every device downloaded the 1920px file. Widths and `sizes` live in `src/data/slideImages.ts`; photos in a grid follow the post's `grid_small` / `grid_big` class.
+- `PreloadHeroes` warms the same responsive file the post page will use, through a small script, as `<link rel="prefetch">` can't choose from a `srcset`.
+
 ## 2.3.1 - 2026-12-28
 
 **Fixes**

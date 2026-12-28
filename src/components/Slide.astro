@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets'
+import { fullSizes, slideWidths } from '@data/slideImages'
 
 export interface Props {
   p: any
@@ -7,16 +8,27 @@ export interface Props {
   quality: string | 'low' //low, mid, high, max
   cssClass: string
   isThumb?: boolean
+  sizes?: string
   transitionName?: string | undefined
 }
 
-const { p, alt, quality, cssClass, isThumb, transitionName } = Astro.props
+const {
+  p,
+  alt,
+  quality,
+  cssClass,
+  isThumb,
+  sizes = fullSizes,
+  transitionName
+} = Astro.props
 ---
 
 <Image
   class={cssClass}
   src={p}
   width={1920}
+  widths={slideWidths}
+  sizes={sizes}
   alt={alt}
   quality={quality}
   format='avif'

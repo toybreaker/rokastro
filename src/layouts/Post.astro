@@ -3,6 +3,7 @@ import Layout from '@layouts/Layout.astro'
 import * as siteData from '@data/site.json'
 import Slide from '@components/Slide.astro'
 import Icon from '@components/Icon.astro'
+import { gridSizes } from '@data/slideImages'
 
 const { title, category, images, tags, bodyClass, ogImage, pageDesc, slug } =
   Astro.props.frontmatter || Astro.props
@@ -43,7 +44,13 @@ const mainClass = 'container'
       images.length > 1 && (
         <div class='images'>
           {images.slice(1).map((i: string) => (
-            <Slide p={i} alt='g' quality='high' cssClass='slide' />
+            <Slide
+              p={i}
+              alt='g'
+              quality='high'
+              cssClass='slide'
+              sizes={gridSizes(bodyClass)}
+            />
           ))}
         </div>
       )
