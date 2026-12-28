@@ -24,6 +24,7 @@ fumes_category: photo-journalism
 tags:
   - photojournalism
   - black-and-white
+  - sociology
   - action-photography
 ---
 

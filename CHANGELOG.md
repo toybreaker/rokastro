@@ -3,6 +3,21 @@
 All notable changes to this project are recorded here.
 Versions before 1.12.0 live only in git history — see `git log` and `git tag`.
 
+## 2.2.0 - 2026-12-28
+
+**Dep bumps**
+
+- `astro` 7.4.13 → 7.5.3.
+
+**Images**
+
+- Switched the image service from Sharp to Astro's new Rust-powered `@astrojs/image-napi` (0.1.0). In a 12-photo comparison it encoded large images about 10% faster, with near-identical file sizes and quality. `sharp` stays installed: to go back, remove the `service` line in `astro.config.mjs`.
+- Added `@napi-rs/image` as a direct dependency. Without it `astro build` fails under pnpm with `UNLOADABLE_DEPENDENCY` ([withastro/astro#19183](https://github.com/withastro/astro/issues/19183)). Remove it once that is fixed upstream.
+
+**Content / UX**
+
+- Added the existing `sociology` tag to "before-the-silence", "nixon-park" and "living-bukit".
+
 ## 2.1.2 - 2026-11-28
 
 **Security**

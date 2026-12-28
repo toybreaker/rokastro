@@ -16,6 +16,7 @@ tags:
   - black-and-white
   - printed-press
   - surfing
+  - sociology
   - action-photography
 featured: true
 home: true

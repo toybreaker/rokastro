@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config'
 import mdx from '@astrojs/mdx'
 import partytown from '@astrojs/partytown'
 import sitemap from '@astrojs/sitemap'
+import { napiImageService } from '@astrojs/image-napi'
 
 // https://astro.build/config
 export default defineConfig({
@@ -10,6 +11,8 @@ export default defineConfig({
     inlineStylesheets: 'always'
   },
   image: {
+    // Rust image service. Remove this line to go back to Sharp.
+    service: napiImageService(),
     dangerouslyProcessSVG: true
   },
   markdown: {

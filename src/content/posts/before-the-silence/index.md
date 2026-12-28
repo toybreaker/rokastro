@@ -18,6 +18,7 @@ images:
 tags:
   - online-magazine
   - photojournalism
+  - sociology
   - event
 featured: true
 ---
